@@ -145,14 +145,32 @@ def build(data, extras=None):
         for c in cats)
 
     by_name = {r["insurer"]: r for r in wl}
+    recent_cut = (as_of.date() - timedelta(days=183)).isoformat()
+    pc = {x["insurer"]: x for x in extras.get("private_credit", [])}
+    rows_k = []
+    for r in wl:
+        neg_recent = r.get("trend") in NEGATIVE and (r.get("last_action") or "") >= recent_cut
+        if neg_recent or r["insurer"] in pc:
+            rows_k.append((neg_recent, r))
+    rows_k.sort(key=lambda t: (t[0], t[1].get("last_action") or "", t[1].get("trend") == "Downgrade"), reverse=True)
     pri_rows = ""
-    for i, pr in enumerate(extras.get("priority", []), 1):
-        r = by_name.get(pr["insurer"], {})
+    for neg_recent, r in rows_k:
         pe_tag = " <span class=pe>PE</span>" if r.get("ownership") in PE_TYPES else ""
-        pri_rows += (f"<tr><td class='num rank'>{i}</td><td><div class='name'>{e(pr['insurer'])}{pe_tag}</div>{sub(r.get('group'))}</td>"
-                     f"<td>{tag(r.get('trend'), TREND_CLASS.get(r.get('trend'), 'plain'))}</td>"
-                     f"<td class='rt'>{e(r.get('ambest') or '—')}</td><td class='rt'>{e(r.get('sp') or '—')}</td>"
-                     f"<td class='rt'>{e(r.get('fitch') or '—')}</td><td>{e(pr.get('why'))}</td></tr>")
+        why = ""
+        if neg_recent:
+            why += tag(r.get("trend"), TREND_CLASS.get(r.get("trend"), "plain")) + " "
+        if r["insurer"] in pc:
+            why += "<span class='tag pc'>High private credit</span>"
+        det = ""
+        if neg_recent and r.get("driver"):
+            det += f"<div>{e(r.get('driver'))} <span class='src'>{link(r.get('source_url'), r.get('source_label'))}</span></div>"
+        if r["insurer"] in pc:
+            x = pc[r["insurer"]]
+            det += f"<div class='pcl'>{e(x['metric'])} <span class='src'>{link(x.get('source_url'), x.get('source_label'))}</span></div>"
+        ratings = " / ".join(v for v in [r.get("ambest") and f"AMB {r['ambest']}", r.get("sp") and f"S&P {r['sp']}", r.get("fitch") and f"Fitch {r['fitch']}"] if v) or "—"
+        pri_rows += (f"<tr><td><div class='name'>{e(r['insurer'])}{pe_tag}</div>{sub(r.get('group'))}</td>"
+                     f"<td class='why'>{why}</td><td class='nw'>{fmt_date(r.get('last_action')) if neg_recent else '—'}</td>"
+                     f"<td class='rt'>{e(ratings)}</td><td>{det}</td></tr>")
     chk_rows = "".join(
         f"<tr><td class='name'>{e(c['insurer'])}</td><td class='own'>{e(c.get('owner'))}</td>"
         f"<td>{e(c.get('result'))}<div class='src'>{link(c.get('source_url'), c.get('source_label'))}</div></td></tr>"
@@ -164,11 +182,11 @@ def build(data, extras=None):
     ex_date = fmt_date(extras.get("as_of")) if extras.get("as_of") else ""
     summary = f"<p class='summary'><b>Summary view{(' (' + ex_date + ')') if ex_date else ''}:</b> {e(extras['summary'])}</p>" if extras.get("summary") else ""
     pri_sec = (f"""<section id="priority">
-<h2>Names to watch, ranked</h2>
-<p class="note">Ranked by rating level, direction of travel and driver{(' as of ' + ex_date) if ex_date else ''}. Ratings shown are current.</p>
+<h2>Key names: recent negative actions and high private-credit exposure</h2>
+<p class="note">Listed if an agency downgraded, moved to negative outlook or put on watch in the last six months, or if a published figure shows heavy private-credit or affiliated-asset exposure. Most recent action first.</p>
 <div class="tw"><table class="wide">
-<colgroup><col style="width:4%"><col style="width:22%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:10%"><col></colgroup>
-<thead><tr><th class="num">#</th><th>Insurer / owner</th><th>Trend</th><th>AM Best</th><th>S&amp;P</th><th>Fitch</th><th>Why it is on the list</th></tr></thead>
+<colgroup><col style="width:22%"><col style="width:15%"><col style="width:10%"><col style="width:16%"><col></colgroup>
+<thead><tr><th>Insurer / owner</th><th>Why listed</th><th>Last action</th><th>Ratings</th><th>Detail / source</th></tr></thead>
 <tbody>{pri_rows}</tbody></table></div>
 </section>""" if pri_rows else "")
     chk_sec = (f"""<section id="also-checked">
@@ -233,6 +251,9 @@ a{{color:var(--navy2);text-decoration:underline;text-decoration-color:#9fb0c4}} 
 .tag.warn{{color:var(--warn);border-color:var(--warn);background:#fdf4e7}}
 .tag.pos{{color:var(--pos);border-color:var(--pos)}}
 .tag.muted{{color:var(--muted);border-color:var(--rule)}}
+td.why .tag{{margin:0 4px 4px 0}}
+.tag.pc{{color:#4a2c7a;border-color:#4a2c7a;background:#f3eefa}}
+.pcl{{margin-top:4px;padding-left:8px;border-left:2px solid #4a2c7a}}
 .tag.plain{{color:var(--navy2);border-color:#9fb0c4}}
 .pe{{white-space:nowrap;display:inline-block;margin-left:6px;padding:0 4px;font-size:10px;font-weight:700;color:#fff;background:var(--navy);border-radius:2px;vertical-align:1px;letter-spacing:.4px}}
 .negt{{color:var(--neg);font-weight:600}} .warnt{{color:var(--warn);font-weight:600}}
@@ -263,25 +284,15 @@ section{{scroll-margin-top:44px}}
   table.wide tbody tr:nth-child(even) td{{background:transparent}}
   table.wide td{{display:grid;grid-template-columns:92px 1fr;gap:8px;border:0;padding:3px 0;background:transparent}}
   table.wide td::before{{color:var(--muted);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}}
-  #priority td:nth-child(1),#priority td:nth-child(2),#watchlist td:nth-child(1),#actions td:nth-child(2),#also-checked td:nth-child(1),#filings td:nth-child(1){{grid-template-columns:1fr}}
-  #priority td:nth-child(1)::before,#priority td:nth-child(2)::before,#watchlist td:nth-child(1)::before,#actions td:nth-child(2)::before,#also-checked td:nth-child(1)::before,#filings td:nth-child(1)::before{{display:none}}
-  #priority td:nth-child(1){{display:inline-block;width:auto;font-size:15px;padding-right:6px;text-align:left}}
-  #priority td:nth-child(1)::after{{content:"."}}
-  #priority td:nth-child(2){{display:inline-block;width:calc(100% - 30px);vertical-align:top}}
-  #watchlist td:nth-child(1) .name,#priority td:nth-child(2) .name,#actions td:nth-child(2){{font-size:14px}}
+  #priority td:nth-child(1),#watchlist td:nth-child(1),#actions td:nth-child(2),#also-checked td:nth-child(1),#filings td:nth-child(1){{grid-template-columns:1fr}}
+  #priority td:nth-child(1)::before,#watchlist td:nth-child(1)::before,#actions td:nth-child(2)::before,#also-checked td:nth-child(1)::before,#filings td:nth-child(1)::before{{display:none}}
+  #watchlist td:nth-child(1) .name,#priority td:nth-child(1) .name,#actions td:nth-child(2){{font-size:14px}}
   td.num{{text-align:left}}
   table.wide td > .tag{{justify-self:start}}
   table.wide td > span.tag{{width:auto}}
 }}
 @media (min-width:761px){{ table.wide td::before{{content:none!important}} svg.chart-m{{display:none}} }}
 @media (max-width:760px){{ svg.chart-d{{display:none}} }}
-#priority td:nth-child(1)::before{{content:"#"}}
-#priority td:nth-child(2)::before{{content:"Insurer"}}
-#priority td:nth-child(3)::before{{content:"Trend"}}
-#priority td:nth-child(4)::before{{content:"AM Best"}}
-#priority td:nth-child(5)::before{{content:"S&P"}}
-#priority td:nth-child(6)::before{{content:"Fitch"}}
-#priority td:nth-child(7)::before{{content:"Why"}}
 #watchlist td:nth-child(1)::before{{content:"Insurer"}}
 #watchlist td:nth-child(2)::before{{content:"Ownership"}}
 #watchlist td:nth-child(3)::before{{content:"Trend"}}
@@ -308,6 +319,10 @@ section{{scroll-margin-top:44px}}
 #filings td:nth-child(3)::before{{content:"Item"}}
 #filings td:nth-child(4)::before{{content:"Amount"}}
 #filings td:nth-child(5)::before{{content:"Source"}}
+#priority td:nth-child(2)::before{{content:"Why listed"}}
+#priority td:nth-child(3)::before{{content:"Last action"}}
+#priority td:nth-child(4)::before{{content:"Ratings"}}
+#priority td:nth-child(5)::before{{content:"Detail"}}
 footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font-size:11.5px}}
 </style>
 </head>
@@ -317,7 +332,7 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <div class="asof">As of <b>{e(as_of_txt)}</b><br>Public rating-agency actions, filings and news</div>
 </div></div>
 <nav class="toc"><div class="in">
-<a href="#priority">Ranked</a><a href="#ownership">Ownership</a><a href="#by-month">By month</a><a href="#watchlist">Watchlist</a><a href="#actions">Actions</a><a href="#catalysts">Catalysts</a><a href="#also-checked">Also checked</a><a href="#filings">Filings</a>
+<a href="#priority">Key names</a><a href="#ownership">Ownership</a><a href="#by-month">By month</a><a href="#watchlist">Watchlist</a><a href="#actions">Actions</a><a href="#catalysts">Catalysts</a><a href="#also-checked">Also checked</a><a href="#filings">Filings</a>
 </div></nav>
 <main>
 <div class="kpis">

@@ -1,39 +1,103 @@
 {
   "as_of": "2026-12-19",
   "summary": "Downgrades are concentrated in annuity writers owned by private equity firms or private investors, mainly where affiliated or private-credit assets are large. Most large public life insurers are stable; Prudential is the main public name on negative outlook.",
-  "priority": [
-    {"insurer": "Delaware Life Insurance Co", "why": "Cut by S&P, Fitch and AM Best in December; still under review. Related-party investments 35% of portfolio (Nov 16), target below 10% by June 2027."},
-    {"insurer": "Clear Spring Life and Annuity Co", "why": "Cut to B++ by AM Best Dec 18, under review with negative implications; same group action as Delaware Life."},
-    {"insurer": "Gainbridge Life Insurance Co", "why": "Cut to B++ by AM Best Dec 18 as part of the Group 1001 action."},
-    {"insurer": "Clear Spring Life Insurance Co (TX)", "why": "A- rating relies on support from the group that was just downgraded; current rating not confirmed."},
-    {"insurer": "Clear Spring P&C Group (4 cos)", "why": "Four P&C companies cut to B++ Dec 18, under review."},
-    {"insurer": "Security Benefit Life", "why": "About 25% of invested assets in collateral loans, almost all backed by Eldridge-managed assets. No 2026 rating action found."},
-    {"insurer": "EquiTrust Life Insurance Co", "why": "Fitch A- on negative outlook: dividends needed to service debt at new parent Amistad."},
-    {"insurer": "Brighthouse Life", "why": "Fitch kept ratings on watch negative after the Aquarian sale was terminated."},
-    {"insurer": "Atlantic Coast Life", "why": "C- at AM Best; South Carolina petitioned for rehabilitation; Oaktree capital deal terminated."},
-    {"insurer": "Sentinel Security Life", "why": "C- at AM Best after the Oaktree capital deal was terminated."},
-    {"insurer": "Prudential Financial (US life subs)", "why": "Negative outlook at Fitch, Moody's and S&P (holding company) in October over the Japan unit sales suspension."},
-    {"insurer": "Nassau Life & Annuity Co", "why": "S&P BBB-, the lowest investment-grade rating. No 2026 action found."},
-    {"insurer": "Kemper life subsidiaries", "why": "AM Best outlook to negative Sep 11 on California auto losses and parent leverage."},
-    {"insurer": "Athene Annuity & Life", "why": "Highly rated, but AM Best found about one-fifth of US investments are loans to affiliated funds. No negative action."},
-    {"insurer": "Global Atlantic", "why": "Same affiliated-fund concentration finding as Athene. No negative action."},
-    {"insurer": "American Life & Security Corp", "why": "B++ at AM Best with negative outlook."},
-    {"insurer": "CICA Life Insurance Co of America", "why": "Cut to B+ Nov 20; statutory capital down four years running. Small."},
-    {"insurer": "Mountain Life Insurance Co", "why": "B- at AM Best, under review with developing implications. Small."},
-    {"insurer": "Aspida Life Insurance Co", "why": "A- from AM Best only; PE-owned annuity writer. No 2026 action found."},
-    {"insurer": "Talcott Financial Group", "why": "A- from AM Best only; PE-owned run-off consolidator. No 2026 action found."}
-  ],
   "also_checked": [
-    {"insurer": "Corebridge Financial subsidiaries", "owner": "Public (merging with Equitable)", "result": "AM Best A placed under review with developing implications (Mar 27, 2026) on the all-stock merger with Equitable; could move either way.", "source_label": "AM Best", "source_url": "https://www.businesswire.com/news/home/20260327829597/en/AM-Best-Places-Credit-Ratings-of-Corebridge-Financial-Inc.s-Subsidiaries-Under-Review-with-Developing-Implications"},
-    {"insurer": "Fortitude Re", "owner": "Carlyle fund 38.5%, sovereign wealth fund 32.6%, T&D 26.4% (YE2025)", "result": "AM Best outlook revised to stable from negative, A affirmed (Jul 2026). Fitch A- stable; flags rising private credit exposure.", "source_label": "Reinsurance News", "source_url": "https://www.reinsurancene.ws/am-best-affirms-fortitude-res-ratings-and-revises-outlook-to-stable/"},
-    {"insurer": "Jackson National Life", "owner": "Public", "result": "AM Best upgraded issuer rating to a+, FSR A affirmed.", "source_label": "Simply Wall St", "source_url": "https://simplywall.st/stocks/us/diversified-financials/nyse-jxn/jackson-financial/news/how-am-bests-credit-upgrade-and-product-mix-progress-could-i/amp"},
-    {"insurer": "F&G (Fidelity & Guaranty Life)", "owner": "Public; ~70% held by Fidelity National Financial", "result": "AM Best A affirmed (Mar 31, 2026).", "source_label": "AM Best", "source_url": "https://www.businesswire.com/news/home/20260331392922/en/"},
-    {"insurer": "American Equity Investment Life", "owner": "Brookfield (PE / alt manager)", "result": "AM Best A affirmed, stable, as part of The American National Group.", "source_label": "AM Best", "source_url": "https://www.webull.com/news/16036350475904000"}
+    {
+      "insurer": "Corebridge Financial subsidiaries",
+      "owner": "Public (merging with Equitable)",
+      "result": "AM Best A placed under review with developing implications (Mar 27, 2026) on the all-stock merger with Equitable; could move either way.",
+      "source_label": "AM Best",
+      "source_url": "https://www.businesswire.com/news/home/20260327829597/en/AM-Best-Places-Credit-Ratings-of-Corebridge-Financial-Inc.s-Subsidiaries-Under-Review-with-Developing-Implications"
+    },
+    {
+      "insurer": "Fortitude Re",
+      "owner": "Carlyle fund 38.5%, sovereign wealth fund 32.6%, T&D 26.4% (YE2025)",
+      "result": "AM Best outlook revised to stable from negative, A affirmed (Jul 2026). Fitch A- stable; flags rising private credit exposure.",
+      "source_label": "Reinsurance News",
+      "source_url": "https://www.reinsurancene.ws/am-best-affirms-fortitude-res-ratings-and-revises-outlook-to-stable/"
+    },
+    {
+      "insurer": "Jackson National Life",
+      "owner": "Public",
+      "result": "AM Best upgraded issuer rating to a+, FSR A affirmed.",
+      "source_label": "Simply Wall St",
+      "source_url": "https://simplywall.st/stocks/us/diversified-financials/nyse-jxn/jackson-financial/news/how-am-bests-credit-upgrade-and-product-mix-progress-could-i/amp"
+    },
+    {
+      "insurer": "F&G (Fidelity & Guaranty Life)",
+      "owner": "Public; ~70% held by Fidelity National Financial",
+      "result": "AM Best A affirmed (Mar 31, 2026).",
+      "source_label": "AM Best",
+      "source_url": "https://www.businesswire.com/news/home/20260331392922/en/"
+    },
+    {
+      "insurer": "American Equity Investment Life",
+      "owner": "Brookfield (PE / alt manager)",
+      "result": "AM Best A affirmed, stable, as part of The American National Group.",
+      "source_label": "AM Best",
+      "source_url": "https://www.webull.com/news/16036350475904000"
+    }
   ],
   "filings": [
-    {"company": "Delaware Life Insurance Co", "filing": "2025 audited statutory statements, Note 18", "item": "Unfunded limited partnership commitments, Dec 31, 2025 (2024: $112.5M)", "amount": "$121.1M", "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/3z4rhgvb9ntztvrbxq8mfsbc/Report_-_Independent_Auditors_-_2025.pdf"},
-    {"company": "Delaware Life Insurance Co", "filing": "2025 audited statutory statements, Note 18", "item": "Commitments to tax credit structures, Dec 31, 2025 (2024: $0)", "amount": "$132.3M", "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/3z4rhgvb9ntztvrbxq8mfsbc/Report_-_Independent_Auditors_-_2025.pdf"},
-    {"company": "Delaware Life Insurance Co", "filing": "Q3 2026 statutory statement, Schedule BA Part 2", "item": "Other long-term invested assets acquired in Q3: actual cost / additional investment", "amount": "$404.2M / $144.6M", "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/nnh959nrj3h3nc9tq3mg29gc/DLIC_Quarterly_Statement_-_Q3_2026.pdf"},
-    {"company": "Delaware Life Insurance Co", "filing": "Q3 2026 statutory statement, notes", "item": "TWG Global and Mark Walter provide contingent backstop purchase commitments under the $6.5B affiliated asset purchase agreement", "amount": "$6.5B", "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/nnh959nrj3h3nc9tq3mg29gc/DLIC_Quarterly_Statement_-_Q3_2026.pdf"}
+    {
+      "company": "Delaware Life Insurance Co",
+      "filing": "2025 audited statutory statements, Note 18",
+      "item": "Unfunded limited partnership commitments, Dec 31, 2025 (2024: $112.5M)",
+      "amount": "$121.1M",
+      "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/3z4rhgvb9ntztvrbxq8mfsbc/Report_-_Independent_Auditors_-_2025.pdf"
+    },
+    {
+      "company": "Delaware Life Insurance Co",
+      "filing": "2025 audited statutory statements, Note 18",
+      "item": "Commitments to tax credit structures, Dec 31, 2025 (2024: $0)",
+      "amount": "$132.3M",
+      "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/3z4rhgvb9ntztvrbxq8mfsbc/Report_-_Independent_Auditors_-_2025.pdf"
+    },
+    {
+      "company": "Delaware Life Insurance Co",
+      "filing": "Q3 2026 statutory statement, Schedule BA Part 2",
+      "item": "Other long-term invested assets acquired in Q3: actual cost / additional investment",
+      "amount": "$404.2M / $144.6M",
+      "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/nnh959nrj3h3nc9tq3mg29gc/DLIC_Quarterly_Statement_-_Q3_2026.pdf"
+    },
+    {
+      "company": "Delaware Life Insurance Co",
+      "filing": "Q3 2026 statutory statement, notes",
+      "item": "TWG Global and Mark Walter provide contingent backstop purchase commitments under the $6.5B affiliated asset purchase agreement",
+      "amount": "$6.5B",
+      "source_url": "https://cdn.bfldr.com/RVAMRK5C/at/nnh959nrj3h3nc9tq3mg29gc/DLIC_Quarterly_Statement_-_Q3_2026.pdf"
+    }
+  ],
+  "private_credit": [
+    {
+      "insurer": "Delaware Life Insurance Co",
+      "metric": "Related-party investments 35% of portfolio (Nov 16, 2026); target below 10% by June 2027",
+      "source_label": "Adalytica",
+      "source_url": "https://adalytica.com/news/us-life-insurers-private-credit-scrutiny-fff9d833"
+    },
+    {
+      "insurer": "Atlantic Coast Life",
+      "metric": "Unrated loans and below-investment-grade private credit 30.2% of cash and investments at YE2025, vs a 10% limit agreed with the SC regulator",
+      "source_label": "Beinsure",
+      "source_url": "https://beinsure.com/news/court-rejects-atlantic-coast-life-surrender-freeze/"
+    },
+    {
+      "insurer": "Security Benefit Life",
+      "metric": "Collateral loans about 25% of invested assets at YE2025, almost all backed by Eldridge-managed assets",
+      "source_label": "Insurance Journal",
+      "source_url": "https://www.insurancejournal.com/news/midwest/2026/05/14/869912.htm"
+    },
+    {
+      "insurer": "Athene Annuity & Life",
+      "metric": "About one-fifth of US investments are loans to affiliated funds (AM Best finding)",
+      "source_label": "CounterPunch",
+      "source_url": "https://www.counterpunch.org/2026/03/06/you-bet-your-life-insurance-private-equity-comes-for-your-annuity/"
+    },
+    {
+      "insurer": "Global Atlantic",
+      "metric": "About one-fifth of US investments are loans to affiliated funds (AM Best finding)",
+      "source_label": "CounterPunch",
+      "source_url": "https://www.counterpunch.org/2026/03/06/you-bet-your-life-insurance-private-equity-comes-for-your-annuity/"
+    }
   ]
 }
