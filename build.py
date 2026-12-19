@@ -86,7 +86,8 @@ def chart(actions):
             f'{"".join(parts)}</svg>')
 
 
-def build(data):
+def build(data, extras=None):
+    extras = extras or {}
     wl = sorted(data["watchlist"], key=lambda r: (TREND_ORDER.get(r.get("trend"), 9), r.get("last_action") is None,
                                                   "".join(chr(0x10FFFF - ord(c)) for c in (r.get("last_action") or ""))))
     actions = sorted(data["actions"], key=lambda r: r.get("date") or "", reverse=True)
@@ -143,6 +144,49 @@ def build(data):
         f"<td>{e(c.get('watch') or '')}<div class='src'>{link(c.get('source_url'), c.get('source_label'))}</div></td></tr>"
         for c in cats)
 
+    by_name = {r["insurer"]: r for r in wl}
+    pri_rows = ""
+    for i, pr in enumerate(extras.get("priority", []), 1):
+        r = by_name.get(pr["insurer"], {})
+        pe_tag = " <span class=pe>PE</span>" if r.get("ownership") in PE_TYPES else ""
+        pri_rows += (f"<tr><td class='num rank'>{i}</td><td><div class='name'>{e(pr['insurer'])}{pe_tag}</div>{sub(r.get('group'))}</td>"
+                     f"<td>{tag(r.get('trend'), TREND_CLASS.get(r.get('trend'), 'plain'))}</td>"
+                     f"<td class='rt'>{e(r.get('ambest') or '—')}</td><td class='rt'>{e(r.get('sp') or '—')}</td>"
+                     f"<td class='rt'>{e(r.get('fitch') or '—')}</td><td>{e(pr.get('why'))}</td></tr>")
+    chk_rows = "".join(
+        f"<tr><td class='name'>{e(c['insurer'])}</td><td class='own'>{e(c.get('owner'))}</td>"
+        f"<td>{e(c.get('result'))}<div class='src'>{link(c.get('source_url'), c.get('source_label'))}</div></td></tr>"
+        for c in extras.get("also_checked", []))
+    fil_rows = "".join(
+        f"<tr><td class='name'>{e(f['company'])}</td><td>{e(f.get('filing'))}</td><td>{e(f.get('item'))}</td>"
+        f"<td class='num rt'>{e(f.get('amount'))}</td><td class='nw'>{link(f.get('source_url'), 'Filing')}</td></tr>"
+        for f in extras.get("filings", []))
+    ex_date = fmt_date(extras.get("as_of")) if extras.get("as_of") else ""
+    summary = f"<p class='summary'><b>Summary view{(' (' + ex_date + ')') if ex_date else ''}:</b> {e(extras['summary'])}</p>" if extras.get("summary") else ""
+    pri_sec = (f"""<section id="priority">
+<h2>Names to watch, ranked</h2>
+<p class="note">Ranked by rating level, direction of travel and driver{(' as of ' + ex_date) if ex_date else ''}. Ratings shown are current.</p>
+<div class="tw"><table class="wide">
+<colgroup><col style="width:4%"><col style="width:22%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:10%"><col></colgroup>
+<thead><tr><th class="num">#</th><th>Insurer / owner</th><th>Trend</th><th>AM Best</th><th>S&amp;P</th><th>Fitch</th><th>Why it is on the list</th></tr></thead>
+<tbody>{pri_rows}</tbody></table></div>
+</section>""" if pri_rows else "")
+    chk_sec = (f"""<section id="also-checked">
+<h2>Also checked: no negative action</h2>
+<div class="tw"><table class="wide">
+<colgroup><col style="width:22%"><col style="width:24%"><col></colgroup>
+<thead><tr><th>Insurer</th><th>Owner</th><th>Result / source</th></tr></thead>
+<tbody>{chk_rows}</tbody></table></div>
+</section>""" if chk_rows else "")
+    fil_sec = (f"""<section id="filings">
+<h2>From statutory filings</h2>
+<p class="note">Figures as reported in the company's own statutory filings. Fund-level detail is not disclosed.</p>
+<div class="tw"><table class="wide">
+<colgroup><col style="width:17%"><col style="width:22%"><col><col style="width:13%"><col style="width:7%"></colgroup>
+<thead><tr><th>Company</th><th>Filing</th><th>Item</th><th class="num">Amount</th><th>Source</th></tr></thead>
+<tbody>{fil_rows}</tbody></table></div>
+</section>""" if fil_rows else "")
+
     as_of_txt = f"{as_of.strftime('%b')} {as_of.day}, {as_of.year}, {as_of.strftime('%I:%M %p').lstrip('0')} ET"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -196,6 +240,8 @@ a{{color:var(--navy2);text-decoration:underline;text-decoration-color:#9fb0c4}} 
 .sw{{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}}
 svg{{width:100%;height:auto;display:block}} svg text{{font-size:11px;fill:var(--muted)}} svg text.val{{fill:var(--ink);font-weight:600}}
 svg .grid{{stroke:#e6e9ed}} svg .axis{{stroke:#8a939e}} svg .down{{fill:var(--neg)}} svg .other{{fill:#9fb0c4}}
+td.rank{{font-weight:700;color:var(--navy)}}
+.summary{{margin:-8px 0 4px;padding:10px 14px;background:var(--light);border-left:3px solid var(--navy);font-size:13px}}
 footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font-size:11.5px}}
 @media (max-width:760px){{table.wide{{table-layout:auto;min-width:760px}}}}
 </style>
@@ -213,6 +259,7 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <div class="kpi"><div class="n neg">{len(pe_neg)} <span style="font-size:14px;color:var(--muted)">of {len(pe)}</span></div><div class="l">PE-owned on negative trend</div></div>
 <div class="kpi"><div class="n">{e(fmt_date(latest))}</div><div class="l">Latest rating action</div></div>
 </div>
+{summary}
 
 <div class="grid2">
 <section id="ownership">
@@ -229,6 +276,8 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 {chart(actions)}
 </section>
 </div>
+
+{pri_sec}
 
 <section id="watchlist">
 <h2>Watchlist</h2>
@@ -255,6 +304,10 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <tbody>{cat_rows}</tbody></table></div>
 </section>
 
+{chk_sec}
+
+{fil_sec}
+
 <footer>Compiled from public rating-agency announcements, statutory filings and news reports, each linked at its row. Ownership reflects the controlling holder as publicly reported. For information only; not investment advice. Ratings can change after the time shown above.</footer>
 </main>
 </body>
@@ -264,6 +317,8 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 
 if __name__ == "__main__":
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    (ROOT / "index.html").write_text(build(data), encoding="utf-8")
+    ex_path = ROOT / "extras.json"
+    extras = json.loads(ex_path.read_text(encoding="utf-8")) if ex_path.exists() else {}
+    (ROOT / "index.html").write_text(build(data, extras), encoding="utf-8")
     print(f"Built index.html: {len(data['watchlist'])} insurers, {len(data['actions'])} actions, {len(data['catalysts'])} catalysts")
     sys.exit(0)
