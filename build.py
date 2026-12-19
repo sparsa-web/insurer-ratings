@@ -56,7 +56,7 @@ def chart(actions):
         r["down" if a.get("action") == "Downgrade" else "other"] += 1
     if not months:
         return "<p class='note'>No dated actions yet.</p>"
-    W, H, ml, mr, mt, mb = 720, 220, 32, 8, 12, 28
+    W, H, ml, mr, mt, mb = 1100, 260, 32, 8, 14, 28
     n = len(months)
     ymax = max(r["down"] + r["other"] for r in months.values()) or 1
     step = (W - ml - mr) / n
@@ -91,23 +91,31 @@ def build(data):
     neg = sum(1 for r in wl if r.get("trend") in ("Downgrade", "Negative"))
     latest = actions[0]["date"] if actions else None
 
+    def sub(v):
+        return f"<div class='sub'>{e(v)}</div>" if v else ""
+
     wl_rows = "".join(
-        f"<tr><td class='nw strong'>{e(r['insurer'])}</td><td class='nw'>{pill(r.get('trend'), TREND_CLASS.get(r.get('trend'), ''))}</td>"
-        f"<td class='nw'>{e(r.get('ambest') or '—')}</td><td>{e(r.get('ambest_outlook') or '—')}</td>"
-        f"<td class='nw'>{e(r.get('sp') or '—')}</td><td class='nw'>{e(r.get('fitch') or '—')}</td>"
-        f"<td class='nw'>{fmt_date(r.get('last_action'))}</td><td>{e(r.get('group') or '—')}</td>"
-        f"<td class='wide'>{e(r.get('driver') or '')}</td><td class='nw'>{link(r.get('source_url'), r.get('source_label'))}</td></tr>"
+        f"<tr><td><div class='strong'>{e(r['insurer'])}</div>{sub(r.get('group'))}</td>"
+        f"<td>{pill(r.get('trend'), TREND_CLASS.get(r.get('trend'), ''))}</td>"
+        f"<td><div class='rt'>{e(r.get('ambest') or '—')}</div>{sub(r.get('ambest_outlook'))}</td>"
+        f"<td class='rt'>{e(r.get('sp') or '—')}</td><td class='rt'>{e(r.get('fitch') or '—')}</td>"
+        f"<td class='nw'>{fmt_date(r.get('last_action'))}</td>"
+        f"<td>{e(r.get('driver') or '')}<div class='sub'>{link(r.get('source_url'), r.get('source_label'))}</div></td></tr>"
         for r in wl)
+    def change(a):
+        f, t = a.get("from"), a.get("to")
+        main = f"{e(f)} → {e(t)}" if (f or t) and f != t else e(t or f or "—")
+        return f"<div class='rt'>{main}</div>{sub(a.get('outlook'))}"
+
     act_rows = "".join(
-        f"<tr><td class='nw'>{fmt_date(a.get('date'))}</td><td>{e(a['insurer'])}</td><td class='nw'>{e(a.get('agency'))}</td>"
-        f"<td class='nw'>{pill(a.get('action'), action_class(a.get('action')))}</td><td class='nw'>{e(a.get('from') or '—')}</td>"
-        f"<td class='nw'>{e(a.get('to') or '—')}</td><td>{e(a.get('outlook') or '—')}</td><td class='wide'>{e(a.get('driver') or '')}</td>"
-        f"<td class='nw'>{link(a.get('source_url'), a.get('source_label'))}</td></tr>"
+        f"<tr><td class='nw'>{fmt_date(a.get('date'))}</td><td class='strong'>{e(a['insurer'])}</td><td>{e(a.get('agency'))}</td>"
+        f"<td>{pill(a.get('action'), action_class(a.get('action')))}</td><td>{change(a)}</td>"
+        f"<td>{e(a.get('driver') or '')}<div class='sub'>{link(a.get('source_url'), a.get('source_label'))}</div></td></tr>"
         for a in actions)
     cat_rows = "".join(
-        f"<tr><td class='nw'>{fmt_date(c.get('date'))}</td><td class='nw'>{pill(c.get('type'), 'muted')}</td>"
-        f"<td class='wide'>{e(c.get('item'))}</td><td class='wide'>{e(c.get('watch') or '')}</td>"
-        f"<td class='nw'>{link(c.get('source_url'), c.get('source_label'))}</td></tr>"
+        f"<tr><td class='nw'>{fmt_date(c.get('date'))}</td><td>{pill(c.get('type'), 'muted')}</td>"
+        f"<td>{e(c.get('item'))}</td>"
+        f"<td>{e(c.get('watch') or '')}<div class='sub'>{link(c.get('source_url'), c.get('source_label'))}</div></td></tr>"
         for c in cats)
 
     as_of_txt = f"{as_of.strftime('%b')} {as_of.day}, {as_of.year} at {as_of.strftime('%I:%M %p').lstrip('0')} ET"
@@ -122,7 +130,7 @@ def build(data):
 :root{{--fg:#1f1e1c;--muted:#6b6a66;--line:#e4e2dc;--panel:#fbfaf7;--bad:#b42318;--warn:#b54708;--good:#067647;--down:#c2410c;--other:#c9c5bb}}
 *{{box-sizing:border-box}}
 body{{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}}
-main{{max-width:1240px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:24px}}
+main{{max-width:1400px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:24px}}
 h1{{font:400 30px/1.2 Georgia,"Times New Roman",serif;margin:0}}
 h2{{font-size:17px;font-weight:600;margin:0 0 4px}}
 .lede{{margin:8px 0 0;color:var(--muted);font-size:15px}}
@@ -135,11 +143,13 @@ h2{{font-size:17px;font-weight:600;margin:0 0 4px}}
 section.card{{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel)}}
 .note{{color:var(--muted);font-size:12px;margin:0 0 10px}}
 .tw{{overflow-x:auto}}
-table{{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}}
-th{{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap;background:#f3f1ec;position:sticky;top:0}}
-td{{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}}
+@media (max-width:760px){{table{{table-layout:auto;min-width:720px}}}}
+table{{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}}
+th{{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 8px;background:#f3f1ec;position:sticky;top:0;z-index:1}}
+td{{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}}
+.sub{{color:var(--muted);font-size:12px;margin-top:2px}} .rt{{font-weight:600}}
 tr:hover td{{background:#f6f4ef}}
-td.nw{{white-space:nowrap}} td.wide{{min-width:240px}} td.strong{{font-weight:600}}
+td.nw{{white-space:nowrap}} td.wide{{min-width:240px}} .strong{{font-weight:600}}
 a{{color:#1d4ed8;text-decoration:none}} a:hover{{text-decoration:underline}}
 .pill{{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);white-space:nowrap}}
 .pill.bad{{color:var(--bad);border-color:var(--bad)}} .pill.warn{{color:var(--warn);border-color:var(--warn)}}
@@ -170,7 +180,8 @@ footer{{color:var(--muted);font-size:12px}}
 <h2>Watchlist</h2>
 <p class="note">Downgrades and negative trends first, then most recent action. "Verify" means the current rating has not been confirmed with the agency.</p>
 <div class="tw"><table>
-<thead><tr><th>Insurer</th><th>Trend</th><th>AM Best</th><th>AM Best outlook</th><th>S&amp;P</th><th>Fitch</th><th>Last action</th><th>Group / owner</th><th>Driver</th><th>Source</th></tr></thead>
+<colgroup><col style="width:22%"><col style="width:10%"><col style="width:15%"><col style="width:10%"><col style="width:12%"><col style="width:10%"><col></colgroup>
+<thead><tr><th>Insurer / group</th><th>Trend</th><th>AM Best / outlook</th><th>S&amp;P</th><th>Fitch</th><th>Last action</th><th>Driver / source</th></tr></thead>
 <tbody>{wl_rows}</tbody></table></div>
 </section>
 
@@ -183,7 +194,8 @@ footer{{color:var(--muted);font-size:12px}}
 <section class="card" id="actions">
 <h2>Rating actions</h2>
 <div class="tw"><table>
-<thead><tr><th>Date</th><th>Insurer</th><th>Agency</th><th>Action</th><th>From</th><th>To</th><th>Outlook / watch</th><th>Driver</th><th>Source</th></tr></thead>
+<colgroup><col style="width:10%"><col style="width:20%"><col style="width:9%"><col style="width:13%"><col style="width:18%"><col></colgroup>
+<thead><tr><th>Date</th><th>Insurer</th><th>Agency</th><th>Action</th><th>Rating change / outlook</th><th>Driver / source</th></tr></thead>
 <tbody>{act_rows}</tbody></table></div>
 </section>
 
@@ -191,7 +203,8 @@ footer{{color:var(--muted);font-size:12px}}
 <h2>Catalysts</h2>
 <p class="note">Investigations, regulatory changes and sector events.</p>
 <div class="tw"><table>
-<thead><tr><th>Date</th><th>Type</th><th>Item</th><th>What to watch</th><th>Source</th></tr></thead>
+<colgroup><col style="width:10%"><col style="width:11%"><col style="width:42%"><col></colgroup>
+<thead><tr><th>Date</th><th>Type</th><th>Item</th><th>What to watch / source</th></tr></thead>
 <tbody>{cat_rows}</tbody></table></div>
 </section>
 
