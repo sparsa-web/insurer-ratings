@@ -53,7 +53,7 @@ def action_class(a):
     return "plain"
 
 
-def chart(actions):
+def chart(actions, W=760, H=250, cls='', lab_fmt='%b %y'):
     months = OrderedDict()
     for a in sorted(actions, key=lambda r: r.get("date") or ""):
         if not a.get("date"):
@@ -62,7 +62,7 @@ def chart(actions):
         r["down" if a.get("action") == "Downgrade" else "other"] += 1
     if not months:
         return "<p class='note'>No dated actions yet.</p>"
-    W, H, ml, mr, mt, mb = 760, 250, 28, 6, 18, 26
+    ml, mr, mt, mb = 28, 6, 18, 26
     n = len(months)
     ymax = max(r["down"] + r["other"] for r in months.values()) or 1
     step = (W - ml - mr) / n
@@ -80,9 +80,9 @@ def chart(actions):
         parts.append(f'<rect x="{x:.1f}" y="{y(r["down"]):.1f}" width="{bw:.1f}" height="{y(0)-y(r["down"]):.1f}" class="down"/>')
         parts.append(f'<rect x="{x:.1f}" y="{y(total):.1f}" width="{bw:.1f}" height="{y(r["down"])-y(total):.1f}" class="other"/>')
         parts.append(f'<text x="{x+bw/2:.1f}" y="{y(total)-5:.1f}" text-anchor="middle" class="val">{total}</text></g>')
-        parts.append(f'<text x="{x+bw/2:.1f}" y="{H-mb+16}" text-anchor="middle">{e(m.strftime("%b %y"))}</text>')
+        parts.append(f'<text x="{x+bw/2:.1f}" y="{H-mb+16}" text-anchor="middle">{e(m.strftime(lab_fmt))}</text>')
     parts.append(f'<line x1="{ml}" x2="{W-mr}" y1="{y(0):.1f}" y2="{y(0):.1f}" class="axis"/>')
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Rating actions per month, split into downgrades and other actions">'
+    return (f'<svg class="{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="Rating actions per month, split into downgrades and other actions">'
             f'{"".join(parts)}</svg>')
 
 
@@ -218,7 +218,7 @@ h2{{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;le
 @media (max-width:900px){{.grid2{{grid-template-columns:1fr}}}}
 .tw{{overflow-x:auto}}
 table{{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}}
-th{{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:var(--navy2);padding:7px 8px;position:sticky;top:0;z-index:1}}
+th{{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:var(--navy2);padding:7px 8px}}
 td{{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}}
 tbody tr:nth-child(even) td{{background:var(--light)}}
 td.num,th.num{{text-align:right}} td.nw{{white-space:nowrap}}
@@ -242,8 +242,73 @@ svg{{width:100%;height:auto;display:block}} svg text{{font-size:11px;fill:var(--
 svg .grid{{stroke:#e6e9ed}} svg .axis{{stroke:#8a939e}} svg .down{{fill:var(--neg)}} svg .other{{fill:#9fb0c4}}
 td.rank{{font-weight:700;color:var(--navy)}}
 .summary{{margin:-8px 0 4px;padding:10px 14px;background:var(--light);border-left:3px solid var(--navy);font-size:13px}}
+nav.toc{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule)}}
+nav.toc .in{{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}}
+nav.toc a{{display:inline-block;padding:9px 10px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--navy2);text-decoration:none;border-bottom:2px solid transparent}}
+nav.toc a:hover{{border-bottom-color:var(--navy)}}
+section{{scroll-margin-top:44px}}
+@media (max-width:760px){{
+  .band .in{{padding:14px 16px 12px}} .band h1{{font-size:21px}} .band .asof{{text-align:left}}
+  nav.toc .in{{padding:0 10px}}
+  main{{padding:14px 14px 32px}}
+  .kpis{{grid-template-columns:1fr 1fr}}
+  .kpi{{border-bottom:1px solid var(--rule)}} .kpi:nth-child(2n){{border-right:0}}
+  .kpi:last-child{{grid-column:1 / -1;border-bottom:0}}
+  .kpi .n{{font-size:20px}}
+  .summary{{margin-top:0}}
+  h2{{margin-top:22px}}
+  table.wide,table.wide tbody,table.wide tr,table.wide td{{display:block;width:100%}}
+  table.wide colgroup,table.wide thead{{display:none}}
+  table.wide tr{{border:1px solid var(--rule);border-left:3px solid var(--navy);margin:0 0 10px;padding:8px 10px;background:#fff}}
+  table.wide tbody tr:nth-child(even) td{{background:transparent}}
+  table.wide td{{display:grid;grid-template-columns:92px 1fr;gap:8px;border:0;padding:3px 0;background:transparent}}
+  table.wide td::before{{color:var(--muted);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}}
+  #priority td:nth-child(1),#priority td:nth-child(2),#watchlist td:nth-child(1),#actions td:nth-child(2),#also-checked td:nth-child(1),#filings td:nth-child(1){{grid-template-columns:1fr}}
+  #priority td:nth-child(1)::before,#priority td:nth-child(2)::before,#watchlist td:nth-child(1)::before,#actions td:nth-child(2)::before,#also-checked td:nth-child(1)::before,#filings td:nth-child(1)::before{{display:none}}
+  #priority td:nth-child(1){{display:inline-block;width:auto;font-size:15px;padding-right:6px;text-align:left}}
+  #priority td:nth-child(1)::after{{content:"."}}
+  #priority td:nth-child(2){{display:inline-block;width:calc(100% - 30px);vertical-align:top}}
+  #watchlist td:nth-child(1) .name,#priority td:nth-child(2) .name,#actions td:nth-child(2){{font-size:14px}}
+  td.num{{text-align:left}}
+  table.wide td > .tag{{justify-self:start}}
+  table.wide td > span.tag{{width:auto}}
+}}
+@media (min-width:761px){{ table.wide td::before{{content:none!important}} svg.chart-m{{display:none}} }}
+@media (max-width:760px){{ svg.chart-d{{display:none}} }}
+#priority td:nth-child(1)::before{{content:"#"}}
+#priority td:nth-child(2)::before{{content:"Insurer"}}
+#priority td:nth-child(3)::before{{content:"Trend"}}
+#priority td:nth-child(4)::before{{content:"AM Best"}}
+#priority td:nth-child(5)::before{{content:"S&P"}}
+#priority td:nth-child(6)::before{{content:"Fitch"}}
+#priority td:nth-child(7)::before{{content:"Why"}}
+#watchlist td:nth-child(1)::before{{content:"Insurer"}}
+#watchlist td:nth-child(2)::before{{content:"Ownership"}}
+#watchlist td:nth-child(3)::before{{content:"Trend"}}
+#watchlist td:nth-child(4)::before{{content:"AM Best"}}
+#watchlist td:nth-child(5)::before{{content:"S&P"}}
+#watchlist td:nth-child(6)::before{{content:"Fitch"}}
+#watchlist td:nth-child(7)::before{{content:"Last action"}}
+#watchlist td:nth-child(8)::before{{content:"Driver"}}
+#actions td:nth-child(1)::before{{content:"Date"}}
+#actions td:nth-child(2)::before{{content:"Insurer"}}
+#actions td:nth-child(3)::before{{content:"Agency"}}
+#actions td:nth-child(4)::before{{content:"Action"}}
+#actions td:nth-child(5)::before{{content:"Change"}}
+#actions td:nth-child(6)::before{{content:"Driver"}}
+#catalysts td:nth-child(1)::before{{content:"Date"}}
+#catalysts td:nth-child(2)::before{{content:"Type"}}
+#catalysts td:nth-child(3)::before{{content:"Item"}}
+#catalysts td:nth-child(4)::before{{content:"Watch"}}
+#also-checked td:nth-child(1)::before{{content:"Insurer"}}
+#also-checked td:nth-child(2)::before{{content:"Owner"}}
+#also-checked td:nth-child(3)::before{{content:"Result"}}
+#filings td:nth-child(1)::before{{content:"Company"}}
+#filings td:nth-child(2)::before{{content:"Filing"}}
+#filings td:nth-child(3)::before{{content:"Item"}}
+#filings td:nth-child(4)::before{{content:"Amount"}}
+#filings td:nth-child(5)::before{{content:"Source"}}
 footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font-size:11.5px}}
-@media (max-width:760px){{table.wide{{table-layout:auto;min-width:760px}}}}
 </style>
 </head>
 <body>
@@ -251,6 +316,9 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <div><h1>Insurer Ratings Watch</h1><div class="sub1">US life, annuity and related insurers &middot; rating actions, with a focus on downgrades</div></div>
 <div class="asof">As of <b>{e(as_of_txt)}</b><br>Public rating-agency actions, filings and news</div>
 </div></div>
+<nav class="toc"><div class="in">
+<a href="#priority">Ranked</a><a href="#ownership">Ownership</a><a href="#by-month">By month</a><a href="#watchlist">Watchlist</a><a href="#actions">Actions</a><a href="#catalysts">Catalysts</a><a href="#also-checked">Also checked</a><a href="#filings">Filings</a>
+</div></nav>
 <main>
 <div class="kpis">
 <div class="kpi"><div class="n neg">{down90}</div><div class="l">Downgrades, last 90 days</div></div>
@@ -273,7 +341,7 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <section id="by-month">
 <h2>Rating actions by month</h2>
 <div class="legend"><span><span class="sw" style="background:var(--neg)"></span>Downgrades</span><span><span class="sw" style="background:#9fb0c4"></span>Outlook, watch and other actions</span></div>
-{chart(actions)}
+{chart(actions, cls='chart-d')}{chart(actions, W=380, H=230, cls='chart-m', lab_fmt='%b')}
 </section>
 </div>
 

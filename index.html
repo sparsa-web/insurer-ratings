@@ -28,7 +28,7 @@ h2{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;let
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:var(--navy2);padding:7px 8px;position:sticky;top:0;z-index:1}
+th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:var(--navy2);padding:7px 8px}
 td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
 tbody tr:nth-child(even) td{background:var(--light)}
 td.num,th.num{text-align:right} td.nw{white-space:nowrap}
@@ -52,8 +52,73 @@ svg{width:100%;height:auto;display:block} svg text{font-size:11px;fill:var(--mut
 svg .grid{stroke:#e6e9ed} svg .axis{stroke:#8a939e} svg .down{fill:var(--neg)} svg .other{fill:#9fb0c4}
 td.rank{font-weight:700;color:var(--navy)}
 .summary{margin:-8px 0 4px;padding:10px 14px;background:var(--light);border-left:3px solid var(--navy);font-size:13px}
+nav.toc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule)}
+nav.toc .in{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.toc a{display:inline-block;padding:9px 10px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--navy2);text-decoration:none;border-bottom:2px solid transparent}
+nav.toc a:hover{border-bottom-color:var(--navy)}
+section{scroll-margin-top:44px}
+@media (max-width:760px){
+  .band .in{padding:14px 16px 12px} .band h1{font-size:21px} .band .asof{text-align:left}
+  nav.toc .in{padding:0 10px}
+  main{padding:14px 14px 32px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{border-bottom:1px solid var(--rule)} .kpi:nth-child(2n){border-right:0}
+  .kpi:last-child{grid-column:1 / -1;border-bottom:0}
+  .kpi .n{font-size:20px}
+  .summary{margin-top:0}
+  h2{margin-top:22px}
+  table.wide,table.wide tbody,table.wide tr,table.wide td{display:block;width:100%}
+  table.wide colgroup,table.wide thead{display:none}
+  table.wide tr{border:1px solid var(--rule);border-left:3px solid var(--navy);margin:0 0 10px;padding:8px 10px;background:#fff}
+  table.wide tbody tr:nth-child(even) td{background:transparent}
+  table.wide td{display:grid;grid-template-columns:92px 1fr;gap:8px;border:0;padding:3px 0;background:transparent}
+  table.wide td::before{color:var(--muted);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}
+  #priority td:nth-child(1),#priority td:nth-child(2),#watchlist td:nth-child(1),#actions td:nth-child(2),#also-checked td:nth-child(1),#filings td:nth-child(1){grid-template-columns:1fr}
+  #priority td:nth-child(1)::before,#priority td:nth-child(2)::before,#watchlist td:nth-child(1)::before,#actions td:nth-child(2)::before,#also-checked td:nth-child(1)::before,#filings td:nth-child(1)::before{display:none}
+  #priority td:nth-child(1){display:inline-block;width:auto;font-size:15px;padding-right:6px;text-align:left}
+  #priority td:nth-child(1)::after{content:"."}
+  #priority td:nth-child(2){display:inline-block;width:calc(100% - 30px);vertical-align:top}
+  #watchlist td:nth-child(1) .name,#priority td:nth-child(2) .name,#actions td:nth-child(2){font-size:14px}
+  td.num{text-align:left}
+  table.wide td > .tag{justify-self:start}
+  table.wide td > span.tag{width:auto}
+}
+@media (min-width:761px){ table.wide td::before{content:none!important} svg.chart-m{display:none} }
+@media (max-width:760px){ svg.chart-d{display:none} }
+#priority td:nth-child(1)::before{content:"#"}
+#priority td:nth-child(2)::before{content:"Insurer"}
+#priority td:nth-child(3)::before{content:"Trend"}
+#priority td:nth-child(4)::before{content:"AM Best"}
+#priority td:nth-child(5)::before{content:"S&P"}
+#priority td:nth-child(6)::before{content:"Fitch"}
+#priority td:nth-child(7)::before{content:"Why"}
+#watchlist td:nth-child(1)::before{content:"Insurer"}
+#watchlist td:nth-child(2)::before{content:"Ownership"}
+#watchlist td:nth-child(3)::before{content:"Trend"}
+#watchlist td:nth-child(4)::before{content:"AM Best"}
+#watchlist td:nth-child(5)::before{content:"S&P"}
+#watchlist td:nth-child(6)::before{content:"Fitch"}
+#watchlist td:nth-child(7)::before{content:"Last action"}
+#watchlist td:nth-child(8)::before{content:"Driver"}
+#actions td:nth-child(1)::before{content:"Date"}
+#actions td:nth-child(2)::before{content:"Insurer"}
+#actions td:nth-child(3)::before{content:"Agency"}
+#actions td:nth-child(4)::before{content:"Action"}
+#actions td:nth-child(5)::before{content:"Change"}
+#actions td:nth-child(6)::before{content:"Driver"}
+#catalysts td:nth-child(1)::before{content:"Date"}
+#catalysts td:nth-child(2)::before{content:"Type"}
+#catalysts td:nth-child(3)::before{content:"Item"}
+#catalysts td:nth-child(4)::before{content:"Watch"}
+#also-checked td:nth-child(1)::before{content:"Insurer"}
+#also-checked td:nth-child(2)::before{content:"Owner"}
+#also-checked td:nth-child(3)::before{content:"Result"}
+#filings td:nth-child(1)::before{content:"Company"}
+#filings td:nth-child(2)::before{content:"Filing"}
+#filings td:nth-child(3)::before{content:"Item"}
+#filings td:nth-child(4)::before{content:"Amount"}
+#filings td:nth-child(5)::before{content:"Source"}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font-size:11.5px}
-@media (max-width:760px){table.wide{table-layout:auto;min-width:760px}}
 </style>
 </head>
 <body>
@@ -61,6 +126,9 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:v
 <div><h1>Insurer Ratings Watch</h1><div class="sub1">US life, annuity and related insurers &middot; rating actions, with a focus on downgrades</div></div>
 <div class="asof">As of <b>Dec 19, 2026, 4:55 PM ET</b><br>Public rating-agency actions, filings and news</div>
 </div></div>
+<nav class="toc"><div class="in">
+<a href="#priority">Ranked</a><a href="#ownership">Ownership</a><a href="#by-month">By month</a><a href="#watchlist">Watchlist</a><a href="#actions">Actions</a><a href="#catalysts">Catalysts</a><a href="#also-checked">Also checked</a><a href="#filings">Filings</a>
+</div></nav>
 <main>
 <div class="kpis">
 <div class="kpi"><div class="n neg">8</div><div class="l">Downgrades, last 90 days</div></div>
@@ -83,7 +151,7 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:v
 <section id="by-month">
 <h2>Rating actions by month</h2>
 <div class="legend"><span><span class="sw" style="background:var(--neg)"></span>Downgrades</span><span><span class="sw" style="background:#9fb0c4"></span>Outlook, watch and other actions</span></div>
-<svg viewBox="0 0 760 250" role="img" aria-label="Rating actions per month, split into downgrades and other actions"><line x1="28" x2="754" y1="224.0" y2="224.0" class="grid"/><text x="20" y="228.0" text-anchor="end">0</text><line x1="28" x2="754" y1="155.3" y2="155.3" class="grid"/><text x="20" y="159.3" text-anchor="end">2</text><line x1="28" x2="754" y1="86.7" y2="86.7" class="grid"/><text x="20" y="90.7" text-anchor="end">4</text><line x1="28" x2="754" y1="18.0" y2="18.0" class="grid"/><text x="20" y="22.0" text-anchor="end">6</text><g><title>January 2026: 2 downgrades, 0 other actions</title><rect x="46.2" y="155.3" width="54.4" height="68.7" class="down"/><rect x="46.2" y="155.3" width="54.4" height="0.0" class="other"/><text x="73.4" y="150.3" text-anchor="middle" class="val">2</text></g><text x="73.4" y="240" text-anchor="middle">Jan 26</text><g><title>May 2026: 0 downgrades, 2 other actions</title><rect x="136.9" y="224.0" width="54.4" height="0.0" class="down"/><rect x="136.9" y="155.3" width="54.4" height="68.7" class="other"/><text x="164.1" y="150.3" text-anchor="middle" class="val">2</text></g><text x="164.1" y="240" text-anchor="middle">May 26</text><g><title>July 2026: 0 downgrades, 3 other actions</title><rect x="227.7" y="224.0" width="54.4" height="0.0" class="down"/><rect x="227.7" y="121.0" width="54.4" height="103.0" class="other"/><text x="254.9" y="116.0" text-anchor="middle" class="val">3</text></g><text x="254.9" y="240" text-anchor="middle">Jul 26</text><g><title>August 2026: 0 downgrades, 1 other actions</title><rect x="318.4" y="224.0" width="54.4" height="0.0" class="down"/><rect x="318.4" y="189.7" width="54.4" height="34.3" class="other"/><text x="345.6" y="184.7" text-anchor="middle" class="val">1</text></g><text x="345.6" y="240" text-anchor="middle">Aug 26</text><g><title>September 2026: 1 downgrades, 1 other actions</title><rect x="409.1" y="189.7" width="54.4" height="34.3" class="down"/><rect x="409.1" y="155.3" width="54.4" height="34.3" class="other"/><text x="436.4" y="150.3" text-anchor="middle" class="val">2</text></g><text x="436.4" y="240" text-anchor="middle">Sep 26</text><g><title>October 2026: 0 downgrades, 3 other actions</title><rect x="499.9" y="224.0" width="54.4" height="0.0" class="down"/><rect x="499.9" y="121.0" width="54.4" height="103.0" class="other"/><text x="527.1" y="116.0" text-anchor="middle" class="val">3</text></g><text x="527.1" y="240" text-anchor="middle">Oct 26</text><g><title>November 2026: 2 downgrades, 0 other actions</title><rect x="590.6" y="155.3" width="54.4" height="68.7" class="down"/><rect x="590.6" y="155.3" width="54.4" height="0.0" class="other"/><text x="617.9" y="150.3" text-anchor="middle" class="val">2</text></g><text x="617.9" y="240" text-anchor="middle">Nov 26</text><g><title>December 2026: 5 downgrades, 1 other actions</title><rect x="681.4" y="52.3" width="54.4" height="171.7" class="down"/><rect x="681.4" y="18.0" width="54.4" height="34.3" class="other"/><text x="708.6" y="13.0" text-anchor="middle" class="val">6</text></g><text x="708.6" y="240" text-anchor="middle">Dec 26</text><line x1="28" x2="754" y1="224.0" y2="224.0" class="axis"/></svg>
+<svg class="chart-d" viewBox="0 0 760 250" role="img" aria-label="Rating actions per month, split into downgrades and other actions"><line x1="28" x2="754" y1="224.0" y2="224.0" class="grid"/><text x="20" y="228.0" text-anchor="end">0</text><line x1="28" x2="754" y1="155.3" y2="155.3" class="grid"/><text x="20" y="159.3" text-anchor="end">2</text><line x1="28" x2="754" y1="86.7" y2="86.7" class="grid"/><text x="20" y="90.7" text-anchor="end">4</text><line x1="28" x2="754" y1="18.0" y2="18.0" class="grid"/><text x="20" y="22.0" text-anchor="end">6</text><g><title>January 2026: 2 downgrades, 0 other actions</title><rect x="46.2" y="155.3" width="54.4" height="68.7" class="down"/><rect x="46.2" y="155.3" width="54.4" height="0.0" class="other"/><text x="73.4" y="150.3" text-anchor="middle" class="val">2</text></g><text x="73.4" y="240" text-anchor="middle">Jan 26</text><g><title>May 2026: 0 downgrades, 2 other actions</title><rect x="136.9" y="224.0" width="54.4" height="0.0" class="down"/><rect x="136.9" y="155.3" width="54.4" height="68.7" class="other"/><text x="164.1" y="150.3" text-anchor="middle" class="val">2</text></g><text x="164.1" y="240" text-anchor="middle">May 26</text><g><title>July 2026: 0 downgrades, 3 other actions</title><rect x="227.7" y="224.0" width="54.4" height="0.0" class="down"/><rect x="227.7" y="121.0" width="54.4" height="103.0" class="other"/><text x="254.9" y="116.0" text-anchor="middle" class="val">3</text></g><text x="254.9" y="240" text-anchor="middle">Jul 26</text><g><title>August 2026: 0 downgrades, 1 other actions</title><rect x="318.4" y="224.0" width="54.4" height="0.0" class="down"/><rect x="318.4" y="189.7" width="54.4" height="34.3" class="other"/><text x="345.6" y="184.7" text-anchor="middle" class="val">1</text></g><text x="345.6" y="240" text-anchor="middle">Aug 26</text><g><title>September 2026: 1 downgrades, 1 other actions</title><rect x="409.1" y="189.7" width="54.4" height="34.3" class="down"/><rect x="409.1" y="155.3" width="54.4" height="34.3" class="other"/><text x="436.4" y="150.3" text-anchor="middle" class="val">2</text></g><text x="436.4" y="240" text-anchor="middle">Sep 26</text><g><title>October 2026: 0 downgrades, 3 other actions</title><rect x="499.9" y="224.0" width="54.4" height="0.0" class="down"/><rect x="499.9" y="121.0" width="54.4" height="103.0" class="other"/><text x="527.1" y="116.0" text-anchor="middle" class="val">3</text></g><text x="527.1" y="240" text-anchor="middle">Oct 26</text><g><title>November 2026: 2 downgrades, 0 other actions</title><rect x="590.6" y="155.3" width="54.4" height="68.7" class="down"/><rect x="590.6" y="155.3" width="54.4" height="0.0" class="other"/><text x="617.9" y="150.3" text-anchor="middle" class="val">2</text></g><text x="617.9" y="240" text-anchor="middle">Nov 26</text><g><title>December 2026: 5 downgrades, 1 other actions</title><rect x="681.4" y="52.3" width="54.4" height="171.7" class="down"/><rect x="681.4" y="18.0" width="54.4" height="34.3" class="other"/><text x="708.6" y="13.0" text-anchor="middle" class="val">6</text></g><text x="708.6" y="240" text-anchor="middle">Dec 26</text><line x1="28" x2="754" y1="224.0" y2="224.0" class="axis"/></svg><svg class="chart-m" viewBox="0 0 380 230" role="img" aria-label="Rating actions per month, split into downgrades and other actions"><line x1="28" x2="374" y1="204.0" y2="204.0" class="grid"/><text x="20" y="208.0" text-anchor="end">0</text><line x1="28" x2="374" y1="142.0" y2="142.0" class="grid"/><text x="20" y="146.0" text-anchor="end">2</text><line x1="28" x2="374" y1="80.0" y2="80.0" class="grid"/><text x="20" y="84.0" text-anchor="end">4</text><line x1="28" x2="374" y1="18.0" y2="18.0" class="grid"/><text x="20" y="22.0" text-anchor="end">6</text><g><title>January 2026: 2 downgrades, 0 other actions</title><rect x="36.6" y="142.0" width="25.9" height="62.0" class="down"/><rect x="36.6" y="142.0" width="25.9" height="0.0" class="other"/><text x="49.6" y="137.0" text-anchor="middle" class="val">2</text></g><text x="49.6" y="220" text-anchor="middle">Jan</text><g><title>May 2026: 0 downgrades, 2 other actions</title><rect x="79.9" y="204.0" width="25.9" height="0.0" class="down"/><rect x="79.9" y="142.0" width="25.9" height="62.0" class="other"/><text x="92.9" y="137.0" text-anchor="middle" class="val">2</text></g><text x="92.9" y="220" text-anchor="middle">May</text><g><title>July 2026: 0 downgrades, 3 other actions</title><rect x="123.2" y="204.0" width="25.9" height="0.0" class="down"/><rect x="123.2" y="111.0" width="25.9" height="93.0" class="other"/><text x="136.1" y="106.0" text-anchor="middle" class="val">3</text></g><text x="136.1" y="220" text-anchor="middle">Jul</text><g><title>August 2026: 0 downgrades, 1 other actions</title><rect x="166.4" y="204.0" width="25.9" height="0.0" class="down"/><rect x="166.4" y="173.0" width="25.9" height="31.0" class="other"/><text x="179.4" y="168.0" text-anchor="middle" class="val">1</text></g><text x="179.4" y="220" text-anchor="middle">Aug</text><g><title>September 2026: 1 downgrades, 1 other actions</title><rect x="209.7" y="173.0" width="25.9" height="31.0" class="down"/><rect x="209.7" y="142.0" width="25.9" height="31.0" class="other"/><text x="222.6" y="137.0" text-anchor="middle" class="val">2</text></g><text x="222.6" y="220" text-anchor="middle">Sep</text><g><title>October 2026: 0 downgrades, 3 other actions</title><rect x="252.9" y="204.0" width="25.9" height="0.0" class="down"/><rect x="252.9" y="111.0" width="25.9" height="93.0" class="other"/><text x="265.9" y="106.0" text-anchor="middle" class="val">3</text></g><text x="265.9" y="220" text-anchor="middle">Oct</text><g><title>November 2026: 2 downgrades, 0 other actions</title><rect x="296.1" y="142.0" width="25.9" height="62.0" class="down"/><rect x="296.1" y="142.0" width="25.9" height="0.0" class="other"/><text x="309.1" y="137.0" text-anchor="middle" class="val">2</text></g><text x="309.1" y="220" text-anchor="middle">Nov</text><g><title>December 2026: 5 downgrades, 1 other actions</title><rect x="339.4" y="49.0" width="25.9" height="155.0" class="down"/><rect x="339.4" y="18.0" width="25.9" height="31.0" class="other"/><text x="352.4" y="13.0" text-anchor="middle" class="val">6</text></g><text x="352.4" y="220" text-anchor="middle">Dec</text><line x1="28" x2="374" y1="204.0" y2="204.0" class="axis"/></svg>
 </section>
 </div>
 
