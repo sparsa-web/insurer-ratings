@@ -43,6 +43,18 @@ def sub(v):
     return f"<div class='sub'>{e(v)}</div>" if v else ""
 
 
+def rating_line(r):
+    parts = []
+    if r.get("ambest"):
+        o = r.get("ambest_outlook")
+        parts.append(f"AM Best {r['ambest']}" + (f" ({o})" if o and o not in ("Stable",) else ""))
+    if r.get("sp"):
+        parts.append(f"S&P {r['sp']}")
+    if r.get("fitch"):
+        parts.append(f"Fitch {r['fitch']}")
+    return " · ".join(parts) or "—"
+
+
 def action_class(a):
     if a == "Downgrade":
         return "neg"
@@ -167,10 +179,22 @@ def build(data, extras=None):
         if r["insurer"] in pc:
             x = pc[r["insurer"]]
             det += f"<div class='pcl'>{e(x['metric'])} <span class='src'>{link(x.get('source_url'), x.get('source_label'))}</span></div>"
-        ratings = " / ".join(v for v in [r.get("ambest") and f"AMB {r['ambest']}", r.get("sp") and f"S&P {r['sp']}", r.get("fitch") and f"Fitch {r['fitch']}"] if v) or "—"
-        pri_rows += (f"<tr><td><div class='name'>{e(r['insurer'])}{pe_tag}</div>{sub(r.get('group'))}</td>"
+        ratings = rating_line(r)
+        pri_rows += (f"<tr><td><div class='name'>{e(r['insurer'])}{pe_tag}</div>{sub(r.get('group'))}{sub(r.get('ownership'))}</td>"
                      f"<td class='why'>{why}</td><td class='nw'>{fmt_date(r.get('last_action')) if neg_recent else '—'}</td>"
                      f"<td class='rt'>{e(ratings)}</td><td>{det}</td></tr>")
+    key_names = {r["insurer"] for _, r in rows_k}
+    mon_rows = ""
+    for r in wl:
+        if r["insurer"] in key_names:
+            continue
+        pe_tag = " <span class=pe>PE</span>" if r.get("ownership") in PE_TYPES else ""
+        mon_rows += (f"<tr><td><div class='name'>{e(r['insurer'])}{pe_tag}</div>{sub(r.get('group'))}</td>"
+                     f"<td class='own'>{e(r.get('ownership') or '—')}</td><td class='rt'>{e(rating_line(r))}</td>"
+                     f"<td>{e(r.get('driver') or '')}<div class='src'>{link(r.get('source_url'), r.get('source_label'))}</div></td></tr>")
+    for c in extras.get("also_checked", []):
+        mon_rows += (f"<tr><td><div class='name'>{e(c['insurer'])}</div></td><td class='own'>{e(c.get('owner'))}</td>"
+                     f"<td class='rt'>{e(c.get('ratings') or '—')}</td><td>{e(c.get('result'))}<div class='src'>{link(c.get('source_url'), c.get('source_label'))}</div></td></tr>")
     chk_rows = "".join(
         f"<tr><td class='name'>{e(c['insurer'])}</td><td class='own'>{e(c.get('owner'))}</td>"
         f"<td>{e(c.get('result'))}<div class='src'>{link(c.get('source_url'), c.get('source_label'))}</div></td></tr>"
@@ -190,12 +214,13 @@ def build(data, extras=None):
 <tbody>{pri_rows}</tbody></table></div>
 </section>""" if pri_rows else "")
     chk_sec = (f"""<section id="also-checked">
-<h2>Also checked: no negative action</h2>
+<h2>Also monitored: no recent negative action</h2>
+<p class="note">Everything else on the watchlist, plus large annuity writers checked with no negative action found.</p>
 <div class="tw"><table class="wide">
-<colgroup><col style="width:22%"><col style="width:24%"><col></colgroup>
-<thead><tr><th>Insurer</th><th>Owner</th><th>Result / source</th></tr></thead>
-<tbody>{chk_rows}</tbody></table></div>
-</section>""" if chk_rows else "")
+<colgroup><col style="width:22%"><col style="width:14%"><col style="width:20%"><col></colgroup>
+<thead><tr><th>Insurer / owner</th><th>Ownership</th><th>Ratings</th><th>Status / source</th></tr></thead>
+<tbody>{mon_rows}</tbody></table></div>
+</section>""" if mon_rows else "")
     fil_sec = (f"""<section id="filings">
 <h2>From statutory filings</h2>
 <p class="note">Figures as reported in the company's own statutory filings. Fund-level detail is not disclosed.</p>
@@ -311,9 +336,6 @@ section{{scroll-margin-top:44px}}
 #catalysts td:nth-child(2)::before{{content:"Type"}}
 #catalysts td:nth-child(3)::before{{content:"Item"}}
 #catalysts td:nth-child(4)::before{{content:"Watch"}}
-#also-checked td:nth-child(1)::before{{content:"Insurer"}}
-#also-checked td:nth-child(2)::before{{content:"Owner"}}
-#also-checked td:nth-child(3)::before{{content:"Result"}}
 #filings td:nth-child(1)::before{{content:"Company"}}
 #filings td:nth-child(2)::before{{content:"Filing"}}
 #filings td:nth-child(3)::before{{content:"Item"}}
@@ -323,6 +345,9 @@ section{{scroll-margin-top:44px}}
 #priority td:nth-child(3)::before{{content:"Last action"}}
 #priority td:nth-child(4)::before{{content:"Ratings"}}
 #priority td:nth-child(5)::before{{content:"Detail"}}
+#also-checked td:nth-child(2)::before{{content:"Ownership"}}
+#also-checked td:nth-child(3)::before{{content:"Ratings"}}
+#also-checked td:nth-child(4)::before{{content:"Status"}}
 footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font-size:11.5px}}
 </style>
 </head>
@@ -332,7 +357,7 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <div class="asof">As of <b>{e(as_of_txt)}</b><br>Public rating-agency actions, filings and news</div>
 </div></div>
 <nav class="toc"><div class="in">
-<a href="#priority">Key names</a><a href="#ownership">Ownership</a><a href="#by-month">By month</a><a href="#watchlist">Watchlist</a><a href="#actions">Actions</a><a href="#catalysts">Catalysts</a><a href="#also-checked">Also checked</a><a href="#filings">Filings</a>
+<a href="#priority">Key names</a><a href="#ownership">Ownership</a><a href="#by-month">By month</a><a href="#actions">Actions</a><a href="#catalysts">Catalysts</a><a href="#also-checked">Also monitored</a><a href="#filings">Filings</a>
 </div></nav>
 <main>
 <div class="kpis">
@@ -362,14 +387,9 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 
 {pri_sec}
 
-<section id="watchlist">
-<h2>Watchlist</h2>
-<p class="note">Sorted by trend (downgrades first), then most recent action. &ldquo;Verify&rdquo; = current rating not yet confirmed with the agency.</p>
-<div class="tw"><table class="wide">
-<colgroup><col style="width:21%"><col style="width:10%"><col style="width:9%"><col style="width:13%"><col style="width:9%"><col style="width:10%"><col style="width:9%"><col></colgroup>
-<thead><tr><th>Insurer / owner</th><th>Ownership</th><th>Trend</th><th>AM Best / outlook</th><th>S&amp;P</th><th>Fitch</th><th>Last action</th><th>Driver / source</th></tr></thead>
-<tbody>{wl_rows}</tbody></table></div>
-</section>
+{chk_sec}
+
+
 
 <section id="actions">
 <h2>Rating actions</h2>
@@ -386,8 +406,6 @@ footer{{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);color:
 <thead><tr><th>Date</th><th>Type</th><th>Item</th><th>What to watch / source</th></tr></thead>
 <tbody>{cat_rows}</tbody></table></div>
 </section>
-
-{chk_sec}
 
 {fil_sec}
 
