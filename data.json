@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22T07:42:40-05:00",
+  "as_of": "2026-12-23T07:43:58-05:00",
   "watchlist": [
     {
       "insurer": "Delaware Life Insurance Co",
@@ -348,54 +348,6 @@
       "source_url": "https://finance.yahoo.com/healthcare/articles/am-best-downgrades-credit-ratings-215800774.html"
     },
     {
-      "date": "2026-12-18",
-      "insurer": "EquiTrust Life",
-      "agency": "Fitch",
-      "action": "Downgrade",
-      "from": "A-",
-      "to": null,
-      "outlook": null,
-      "driver": "New level not confirmed; date is that of the Bloomberg report",
-      "source_label": "Billionaires.Africa",
-      "source_url": "https://www.billionaires.africa/2026/12/19/billionaire-magic-johnsons-former-36-billion-insurer-is-downgraded-by-fitch/"
-    },
-    {
-      "date": "2026-12-15",
-      "insurer": "Brighthouse Financial (holdco)",
-      "agency": "S&P",
-      "action": "Downgrade",
-      "from": "BBB",
-      "to": "BBB-",
-      "outlook": "Stable",
-      "driver": "Follows Aquarian termination; life subs now A- stable",
-      "source_label": "Cbonds",
-      "source_url": "https://cbonds.com/news/4234581/"
-    },
-    {
-      "date": "2026-12-10",
-      "insurer": "Brighthouse Financial (holdco)",
-      "agency": "Moody's",
-      "action": "Downgrade",
-      "from": "Baa3",
-      "to": "Ba1",
-      "outlook": null,
-      "driver": "Aquarian termination; capital adequacy, financial flexibility",
-      "source_label": "TokenPost",
-      "source_url": "https://www.tokenpost.com/news/business/72555"
-    },
-    {
-      "date": "2026-12-10",
-      "insurer": "Ceres Life",
-      "agency": "AM Best",
-      "action": "Outlook change",
-      "from": "B++",
-      "to": "B++",
-      "outlook": "ICR outlook Stable → Negative (FSR stable)",
-      "driver": "Capital decline from sales strain",
-      "source_label": "AM Best",
-      "source_url": "https://finance.yahoo.com/healthcare/articles/am-best-revises-issuer-credit-201600463.html"
-    },
-    {
       "date": "2026-12-09",
       "insurer": "Delaware Life",
       "agency": "Fitch",
@@ -408,18 +360,6 @@
       "source_url": "https://adalytica.com/news/us-life-insurers-private-credit-scrutiny-fff9d833"
     },
     {
-      "date": "2026-12-09",
-      "insurer": "Brighthouse Life",
-      "agency": "Moody's",
-      "action": "Downgrade",
-      "from": "A3",
-      "to": "Baa1",
-      "outlook": "Review for downgrade",
-      "driver": "Aquarian merger terminated",
-      "source_label": "Cbonds",
-      "source_url": "https://cbonds.com/news/4224379/"
-    },
-    {
       "date": "2026-12-02",
       "insurer": "Delaware Life",
       "agency": "S&P",
@@ -430,18 +370,6 @@
       "driver": "Date approx. (week before Fitch)",
       "source_label": "Adalytica",
       "source_url": "https://adalytica.com/news/us-life-insurers-private-credit-scrutiny-fff9d833"
-    },
-    {
-      "date": "2026-12-02",
-      "insurer": "Kemper Corp (holdco)",
-      "agency": "Fitch",
-      "action": "Outlook change",
-      "from": "BBB",
-      "to": "BBB",
-      "outlook": "Stable → Negative",
-      "driver": "Weaker P&C underwriting; lower capital headroom; insurer ratings affirmed at A-",
-      "source_label": "Cbonds",
-      "source_url": "https://cbonds.com/news/4211385/"
     },
     {
       "date": "2026-12-01",
@@ -480,16 +408,100 @@
       "source_url": "https://news.ambest.com/pr/PressContent.aspx?refnum=38041&altsrc=2"
     },
     {
-      "date": "2026-11-06",
-      "insurer": "Baltimore Life",
+      "date": "2026-09-22",
+      "insurer": "Atlantic Coast Life, Sentinel Security",
+      "agency": "AM Best",
+      "action": "Downgrade",
+      "from": "B",
+      "to": "C+",
+      "outlook": "Under review – negative",
+      "driver": "H1 2026 balance sheet, earnings",
+      "source_label": "AM Best",
+      "source_url": "https://news.ambest.com/pr/PressContent.aspx?refnum=38041&altsrc=2"
+    },
+    {
+      "date": "2026-08-20",
+      "insurer": "EquiTrust Life",
       "agency": "AM Best",
       "action": "Outlook change",
       "from": "B++",
       "to": "B++",
-      "outlook": "ICR outlook Stable → Negative (FSR stable)",
-      "driver": "Declining capital and surplus",
+      "outlook": "Positive → Stable",
+      "driver": "Amistad holdco leverage",
       "source_label": "AM Best",
-      "source_url": "https://news.ambest.com/newscontent.aspx?refnum=278694"
+      "source_url": "https://news.ambest.com/newscontent.aspx?refnum=276545"
+    },
+    {
+      "date": "2026-07-31",
+      "insurer": "Delaware Life, Clear Spring L&A, Gainbridge",
+      "agency": "AM Best",
+      "action": "Outlook change",
+      "from": "A-",
+      "to": "A-",
+      "outlook": "Positive → Negative",
+      "driver": "Private credit reclassified as affiliated",
+      "source_label": "AM Best",
+      "source_url": "https://news.ambest.com/pr/PressContent.aspx?refnum=37618&altsrc=2"
+    },
+    {
+      "date": "2026-07-22",
+      "insurer": "Delaware Life",
+      "agency": "Fitch",
+      "action": "Watch",
+      "from": "A-",
+      "to": "A-",
+      "outlook": "Watch Neg",
+      "driver": "Affiliated reclassification",
+      "source_label": "Reinsurance News",
+      "source_url": "https://www.reinsurancene.ws/fitch-reports-growing-governance-considerations-for-us-life-insurers-following-delaware-life-investment-reclassification/"
+    },
+    {
+      "date": "2026-07-14",
+      "insurer": "Delaware Life",
+      "agency": "S&P",
+      "action": "Outlook change",
+      "from": "A-",
+      "to": "A-",
+      "outlook": "Negative",
+      "driver": "Affiliated reclassification",
+      "source_label": "Hans Goldstein",
+      "source_url": "https://hansgoldstein.com/annuity-reviews/delaware-life-pinnacle-myga/"
+    },
+    {
+      "date": "2026-05-15",
+      "insurer": "EquiTrust Life",
+      "agency": "Fitch",
+      "action": "Outlook change",
+      "from": "A-",
+      "to": "A-",
+      "outlook": "Stable → Negative",
+      "driver": "Dividends to service Amistad debt",
+      "source_label": "INN",
+      "source_url": "https://insurancenewsnet.com/innarticle/fitch-ratings-revises-equitrusts-outlook-to-negative"
+    },
+    {
+      "date": "2026-01-23",
+      "insurer": "Atlantic Coast Life, Sentinel Security",
+      "agency": "AM Best",
+      "action": "Downgrade",
+      "from": "B++",
+      "to": "B",
+      "outlook": "Under review – negative",
+      "driver": null,
+      "source_label": "My Annuity Store",
+      "source_url": "https://myannuitystore.com/am-best-negative-outlook-group-1001-delaware-life-gainbridge/"
+    },
+    {
+      "date": "2026-01-07",
+      "insurer": "Mountain Life",
+      "agency": "AM Best",
+      "action": "Downgrade",
+      "from": null,
+      "to": "B-",
+      "outlook": "Under review – developing",
+      "driver": null,
+      "source_label": "BusinessWire",
+      "source_url": "https://www.businesswire.com/news/home/20260107840961/en/AM-Best-Downgrades-Credit-Ratings-of-Mountain-Life-Insurance-Company-Places-Credit-Ratings-Under-Review-With-Developing-Implications"
     },
     {
       "date": "2026-10-22",
@@ -528,18 +540,6 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/0001137774/000113777426000221/pru-20260930.htm"
     },
     {
-      "date": "2026-09-22",
-      "insurer": "Atlantic Coast Life, Sentinel Security",
-      "agency": "AM Best",
-      "action": "Downgrade",
-      "from": "B",
-      "to": "C+",
-      "outlook": "Under review – negative",
-      "driver": "H1 2026 balance sheet, earnings",
-      "source_label": "AM Best",
-      "source_url": "https://news.ambest.com/pr/PressContent.aspx?refnum=38041&altsrc=2"
-    },
-    {
       "date": "2026-09-11",
       "insurer": "Kemper",
       "agency": "AM Best",
@@ -552,16 +552,64 @@
       "source_url": "https://news.ambest.com/NewsContent.aspx?refnum=277341"
     },
     {
-      "date": "2026-08-20",
-      "insurer": "EquiTrust Life",
+      "date": "2026-05-04",
+      "insurer": "Prudential Financial",
+      "agency": "Fitch",
+      "action": "Watch",
+      "from": "AA-",
+      "to": "AA-",
+      "outlook": "Watch Neg",
+      "driver": "Japan sales suspension",
+      "source_label": "Asia Insurance Review",
+      "source_url": "https://www.asiainsurancereview.com/News/View-NewsLetter-Article/id/95393/Type/eDaily"
+    },
+    {
+      "date": "2026-12-15",
+      "insurer": "Brighthouse Financial (holdco)",
+      "agency": "S&P",
+      "action": "Downgrade",
+      "from": "BBB",
+      "to": "BBB-",
+      "outlook": "Stable",
+      "driver": "Follows Aquarian termination; life subs now A- stable",
+      "source_label": "Cbonds",
+      "source_url": "https://cbonds.com/news/4234581/"
+    },
+    {
+      "date": "2026-12-10",
+      "insurer": "Brighthouse Financial (holdco)",
+      "agency": "Moody's",
+      "action": "Downgrade",
+      "from": "Baa3",
+      "to": "Ba1",
+      "outlook": null,
+      "driver": "Aquarian termination; capital adequacy, financial flexibility",
+      "source_label": "TokenPost",
+      "source_url": "https://www.tokenpost.com/news/business/72555"
+    },
+    {
+      "date": "2026-12-09",
+      "insurer": "Brighthouse Life",
+      "agency": "Moody's",
+      "action": "Downgrade",
+      "from": "A3",
+      "to": "Baa1",
+      "outlook": "Review for downgrade",
+      "driver": "Aquarian merger terminated",
+      "source_label": "Cbonds",
+      "source_url": "https://cbonds.com/news/4224379/"
+    },
+    {
+      "date": "2026-11-06",
+      "insurer": "Baltimore Life",
       "agency": "AM Best",
       "action": "Outlook change",
       "from": "B++",
       "to": "B++",
-      "outlook": "Positive → Stable",
-      "driver": "Amistad holdco leverage",
+      "outlook": "ICR outlook Stable → Negative (FSR stable)",
+      "driver": "Declining capital and surplus",
       "source_label": "AM Best",
-      "source_url": "https://news.ambest.com/newscontent.aspx?refnum=276545"
+      "source_url": "https://news.ambest.com/newscontent.aspx?refnum=278694"
     },
     {
       "date": "2026-08-20",
@@ -574,18 +622,6 @@
       "driver": "High affiliated investments",
       "source_label": "FA Magazine",
       "source_url": "https://www.fa-mag.com/news/todd-boehly-defiant-in-pivotal-moment-for-billionaire-owned-insurers-88901.html"
-    },
-    {
-      "date": "2026-07-31",
-      "insurer": "Delaware Life, Clear Spring L&A, Gainbridge",
-      "agency": "AM Best",
-      "action": "Outlook change",
-      "from": "A-",
-      "to": "A-",
-      "outlook": "Positive → Negative",
-      "driver": "Private credit reclassified as affiliated",
-      "source_label": "AM Best",
-      "source_url": "https://news.ambest.com/pr/PressContent.aspx?refnum=37618&altsrc=2"
     },
     {
       "date": "2026-07-29",
@@ -601,18 +637,6 @@
     },
     {
       "date": "2026-07-22",
-      "insurer": "Delaware Life",
-      "agency": "Fitch",
-      "action": "Watch",
-      "from": "A-",
-      "to": "A-",
-      "outlook": "Watch Neg",
-      "driver": "Affiliated reclassification",
-      "source_label": "Reinsurance News",
-      "source_url": "https://www.reinsurancene.ws/fitch-reports-growing-governance-considerations-for-us-life-insurers-following-delaware-life-investment-reclassification/"
-    },
-    {
-      "date": "2026-07-22",
       "insurer": "Baltimore Life",
       "agency": "KBRA",
       "action": "Outlook change",
@@ -624,40 +648,40 @@
       "source_url": "https://www.kbra.com/publications/jkVLGLyq"
     },
     {
-      "date": "2026-07-14",
-      "insurer": "Delaware Life",
-      "agency": "S&P",
-      "action": "Outlook change",
-      "from": "A-",
-      "to": "A-",
-      "outlook": "Negative",
-      "driver": "Affiliated reclassification",
-      "source_label": "Hans Goldstein",
-      "source_url": "https://hansgoldstein.com/annuity-reviews/delaware-life-pinnacle-myga/"
-    },
-    {
-      "date": "2026-05-15",
+      "date": "2026-12-18",
       "insurer": "EquiTrust Life",
       "agency": "Fitch",
-      "action": "Outlook change",
+      "action": "Downgrade",
       "from": "A-",
-      "to": "A-",
-      "outlook": "Stable → Negative",
-      "driver": "Dividends to service Amistad debt",
-      "source_label": "INN",
-      "source_url": "https://insurancenewsnet.com/innarticle/fitch-ratings-revises-equitrusts-outlook-to-negative"
+      "to": null,
+      "outlook": null,
+      "driver": "New level not confirmed; date is that of the Bloomberg report",
+      "source_label": "Billionaires.Africa",
+      "source_url": "https://www.billionaires.africa/2026/12/19/billionaire-magic-johnsons-former-36-billion-insurer-is-downgraded-by-fitch/"
     },
     {
-      "date": "2026-05-04",
-      "insurer": "Prudential Financial",
+      "date": "2026-12-10",
+      "insurer": "Ceres Life",
+      "agency": "AM Best",
+      "action": "Outlook change",
+      "from": "B++",
+      "to": "B++",
+      "outlook": "ICR outlook Stable → Negative (FSR stable)",
+      "driver": "Capital decline from sales strain",
+      "source_label": "AM Best",
+      "source_url": "https://finance.yahoo.com/healthcare/articles/am-best-revises-issuer-credit-201600463.html"
+    },
+    {
+      "date": "2026-12-02",
+      "insurer": "Kemper Corp (holdco)",
       "agency": "Fitch",
-      "action": "Watch",
-      "from": "AA-",
-      "to": "AA-",
-      "outlook": "Watch Neg",
-      "driver": "Japan sales suspension",
-      "source_label": "Asia Insurance Review",
-      "source_url": "https://www.asiainsurancereview.com/News/View-NewsLetter-Article/id/95393/Type/eDaily"
+      "action": "Outlook change",
+      "from": "BBB",
+      "to": "BBB",
+      "outlook": "Stable → Negative",
+      "driver": "Weaker P&C underwriting; lower capital headroom; insurer ratings affirmed at A-",
+      "source_label": "Cbonds",
+      "source_url": "https://cbonds.com/news/4211385/"
     },
     {
       "date": "2026-04-15",
@@ -670,30 +694,6 @@
       "driver": null,
       "source_label": "Hans Goldstein",
       "source_url": "https://hansgoldstein.com/annuity-reviews/equitrust-marketpower-marketboost-fia/"
-    },
-    {
-      "date": "2026-01-23",
-      "insurer": "Atlantic Coast Life, Sentinel Security",
-      "agency": "AM Best",
-      "action": "Downgrade",
-      "from": "B++",
-      "to": "B",
-      "outlook": "Under review – negative",
-      "driver": null,
-      "source_label": "My Annuity Store",
-      "source_url": "https://myannuitystore.com/am-best-negative-outlook-group-1001-delaware-life-gainbridge/"
-    },
-    {
-      "date": "2026-01-07",
-      "insurer": "Mountain Life",
-      "agency": "AM Best",
-      "action": "Downgrade",
-      "from": null,
-      "to": "B-",
-      "outlook": "Under review – developing",
-      "driver": null,
-      "source_label": "BusinessWire",
-      "source_url": "https://www.businesswire.com/news/home/20260107840961/en/AM-Best-Downgrades-Credit-Ratings-of-Mountain-Life-Insurance-Company-Places-Credit-Ratings-Under-Review-With-Developing-Implications"
     }
   ],
   "catalysts": [
@@ -714,14 +714,6 @@
       "source_url": "https://adalytica.com/news/us-life-insurers-private-credit-scrutiny-fff9d833"
     },
     {
-      "date": "2026-09-15",
-      "type": "Regulatory",
-      "item": "South Carolina sought rehabilitation of Atlantic Coast Life and Southern Atlantic Re; FL suspended its sales 10/1",
-      "watch": "Court outcome; guaranty association involvement",
-      "source_label": "Annuity Expert Advice",
-      "source_url": "https://www.annuityexpertadvice.com/reviews/sentinel-security-life/"
-    },
-    {
       "date": "2026-08-20",
       "type": "Company",
       "item": "Parent agreed to swap $6.5B of affiliated assets off Delaware Life balance sheet",
@@ -730,12 +722,12 @@
       "source_url": "https://myannuitystore.com/am-best-negative-outlook-group-1001-delaware-life-gainbridge/"
     },
     {
-      "date": "2026-09-24",
+      "date": "2026-09-15",
       "type": "Regulatory",
-      "item": "NAIC letter to Sen. Warren: $1.2T insurer private credit (13% of invested assets); rating-provider due diligence framework",
-      "watch": "SVO discretion over filing-exempt ratings (implementation delayed)",
-      "source_label": "Insurance Business",
-      "source_url": "https://www.insurancebusinessmag.com/us/news/breaking-news/naic-targets-1-2-trillion-in-insurer-private-credit-with-tighter-solvency-rules-591242.aspx"
+      "item": "South Carolina sought rehabilitation of Atlantic Coast Life and Southern Atlantic Re; FL suspended its sales 10/1",
+      "watch": "Court outcome; guaranty association involvement",
+      "source_label": "Annuity Expert Advice",
+      "source_url": "https://www.annuityexpertadvice.com/reviews/sentinel-security-life/"
     },
     {
       "date": "2026-12-31",
@@ -752,6 +744,14 @@
       "watch": "RBC ratio moves at YE2026",
       "source_label": "Beinsure",
       "source_url": "https://beinsure.com/news/naic-tightens-oversight-of-insurer-investments/"
+    },
+    {
+      "date": "2026-09-24",
+      "type": "Regulatory",
+      "item": "NAIC letter to Sen. Warren: $1.2T insurer private credit (13% of invested assets); rating-provider due diligence framework",
+      "watch": "SVO discretion over filing-exempt ratings (implementation delayed)",
+      "source_label": "Insurance Business",
+      "source_url": "https://www.insurancebusinessmag.com/us/news/breaking-news/naic-targets-1-2-trillion-in-insurer-private-credit-with-tighter-solvency-rules-591242.aspx"
     },
     {
       "date": "2026-08-01",
@@ -824,6 +824,30 @@
       "watch": "Class certification; any consolidation",
       "source_label": "INN",
       "source_url": "https://insurancenewsnet.com/innarticle/new-class-action-lawsuit-targets-delaware-life-over-annuity-disclosures"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "Sector",
+      "item": "Michael Burry reported shorting Corebridge over AI data-center debt; outside estimate $8.5–9B (~3–3.5% of bond portfolio), management says ~$6B",
+      "watch": "Equitable merger; ~$3.4B expected to run off over 3 years",
+      "source_label": "Yahoo Finance",
+      "source_url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-shorting-life-insurer-164205716.html"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "Investigation",
+      "item": "Separate inquiry involving Guggenheim Life and Annuity (former Guggenheim Capital subsidiary) remains open; probe concerns ~$20B of affiliated loans; Walter/TWG in settlement talks, no declination",
+      "watch": "Guggenheim Life inquiry outcome; any TWG settlement (date is that of the report)",
+      "source_label": "Billionaires.Africa 12/19",
+      "source_url": "https://www.billionaires.africa/2026/12/19/dodgers-owner-mark-walters-16-billion-empire-rattled-by-federal-fraud-probe/"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "Company",
+      "item": "Corebridge Financial and Equitable Holdings received all required approvals for their all-stock merger; close expected 1/1/2027; new parent Equitable Financial, Inc. (NYSE: EQF from 1/4/2027)",
+      "watch": "Rating actions on the new parent and insurers after close",
+      "source_label": "BusinessWire 12/21",
+      "source_url": "https://www.businesswire.com/news/home/20261221004962/en/Corebridge-Financial-and-Equitable-Holdings-Receive-All-Required-Approvals-and-Consents-Merger-Transaction-Expected-to-Close-on-January-1-2027"
     }
   ]
 }
