@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28T07:43:29-05:00",
+  "as_of": "2026-12-29T07:43:44-05:00",
   "watchlist": [
     {
       "insurer": "Delaware Life Insurance Co",
@@ -874,6 +874,22 @@
       "watch": "Rating actions on the new parent and insurers after close",
       "source_label": "BusinessWire 12/21",
       "source_url": "https://www.businesswire.com/news/home/20261221004962/en/Corebridge-Financial-and-Equitable-Holdings-Receive-All-Required-Approvals-and-Consents-Merger-Transaction-Expected-to-Close-on-January-1-2027"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "Company",
+      "item": "Merrill Lynch and Wells Fargo reported to have paused Brighthouse annuity sales after Moody's (12/9) and S&P (~12/15) downgrades put Brighthouse Life below Merrill's minimum carrier rating; existing contracts unaffected",
+      "watch": "Further distributor pauses; sale process outcome (date is that of the report)",
+      "source_label": "INN 12/21",
+      "source_url": "https://insurancenewsnet.com/innarticle/merrill-lynch-wells-fargo-pause-brighthouse-sales-due-to-ratings-change"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "Company",
+      "item": "Rob Camacho, TWG Global's top dealmaker leading the restructuring of Walter's holdings after the insurer probe, reported leaving to run his own investment firm; Bloomberg cites a TWG scramble for cash",
+      "watch": "TWG asset sales or capital raises; pace of unwinding affiliated loans",
+      "source_label": "Bloomberg 12/11",
+      "source_url": "https://news.bgov.com/new-york-brief/mark-walters-chief-dealmaker-to-exit-amid-twg-scramble-for-cash"
     }
   ]
 }
