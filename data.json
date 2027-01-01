@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-31T07:45:00-05:00",
+  "as_of": "2027-01-01T07:43:23-05:00",
   "watchlist": [
     {
       "insurer": "Delaware Life Insurance Co",
@@ -890,6 +890,14 @@
       "watch": "TWG asset sales or capital raises; pace of unwinding affiliated loans",
       "source_label": "Bloomberg 12/11",
       "source_url": "https://news.bgov.com/new-york-brief/mark-walters-chief-dealmaker-to-exit-amid-twg-scramble-for-cash"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "Sector",
+      "item": "Bermuda regulator (BMA) published company-by-company statements for the first time (Nov 2026); S&P Global MI: 122 Bermuda insurers hold $435.7B privately originated credit (33.7% of cash and invested assets), $58.7B of it affiliated; BMA 2008-style stress cut median capital coverage 270% → 215%",
+      "watch": "Offshore reinsurance of US annuity blocks; Fitch US private credit default rate 6.3% (12 mo to Sept)",
+      "source_label": "Royal Gazette 12/29",
+      "source_url": "https://royalgazette.com/reinsurance/business/article/20261229/why-the-world-is-watching-bermudas-life-reinsurers"
     }
   ]
 }
